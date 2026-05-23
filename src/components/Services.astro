@@ -1,0 +1,69 @@
+---
+const services = [
+  {
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>`,
+    title: "Fotografía de Retrato",
+    description: "Sesiones personalizadas que capturan tu esencia. Retratos artísticos, profesionales y creativos con iluminación de estudio o luz natural.",
+    features: ["Book personal", "Headshots profesionales", "Retratos artísticos"]
+  },
+  {
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>`,
+    title: "Videografía",
+    description: "Producción audiovisual de alta calidad para eventos, marcas y proyectos creativos. Desde la planificación hasta la postproducción.",
+    features: ["Videos corporativos", "Videoclips", "Documentales"]
+  },
+  {
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>`,
+    title: "Cobertura de Eventos",
+    description: "Capturamos cada momento importante de tus eventos. Conciertos, conferencias, fiestas y celebraciones con cobertura fotográfica y de video.",
+    features: ["Conciertos y shows", "Eventos corporativos", "Celebraciones"]
+  },
+  {
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>`,
+    title: "Creación de Contenido",
+    description: "Contenido visual estratégico para redes sociales y marketing digital. Fotografía de producto, branding y material publicitario.",
+    features: ["Redes sociales", "Fotografía de producto", "Branding visual"]
+  }
+];
+---
+
+<section id="servicios" class="py-24 md:py-32 bg-dark-light relative">
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(201,168,76,0.03),transparent_70%)]"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 relative">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="section-subtitle">Lo Que Hacemos</span>
+      <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4 leading-tight">
+        Servicios <span class="text-gradient italic">profesionales</span>
+      </h2>
+      <p class="mt-6 text-gray-400 text-lg">
+        Ofrecemos una gama completa de servicios fotográficos y audiovisuales
+        adaptados a cada necesidad.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mt-16">
+      {services.map((service, i) => (
+        <div class="group bg-dark-card border border-dark-border p-8 md:p-10 hover:border-gold/30 transition-all duration-500 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-gold/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+          <div class="text-gold mb-6" set:html={service.icon} />
+
+          <h3 class="font-heading text-2xl font-semibold text-white mb-4">{service.title}</h3>
+          <p class="text-gray-400 leading-relaxed mb-6">{service.description}</p>
+
+          <ul class="space-y-2">
+            {service.features.map(feature => (
+              <li class="flex items-center gap-3 text-sm text-gray-500">
+                <svg class="w-4 h-4 text-gold/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

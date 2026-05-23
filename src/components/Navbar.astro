@@ -1,0 +1,88 @@
+---
+const navLinks = [
+  { label: "Inicio", href: "#inicio" },
+  { label: "Nosotros", href: "#nosotros" },
+  { label: "Servicios", href: "#servicios" },
+  { label: "Portafolio", href: "#portafolio" },
+  { label: "Contacto", href: "#contacto" },
+];
+---
+
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 border border-gold/60 flex items-center justify-center group-hover:border-gold transition-colors">
+          <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-lg font-heading font-semibold tracking-wide text-white">Photo Arts</span>
+          <span class="text-gold text-lg font-heading"> & Films</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        {navLinks.map(link => (
+          <a
+            href={link.href}
+            class="text-sm text-gray-400 hover:text-gold transition-colors duration-300 tracking-wider uppercase"
+          >
+            {link.label}
+          </a>
+        ))}
+        <a href="#contacto" class="btn-primary text-xs px-5 py-2.5">
+          <span>Reservar Sesión</span>
+        </a>
+      </div>
+
+      <button id="mobile-menu-btn" class="md:hidden text-white p-2" aria-label="Abrir menú">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="md:hidden hidden bg-dark-light/95 backdrop-blur-xl border-t border-dark-border">
+    <div class="px-6 py-6 space-y-4">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          class="block text-sm text-gray-400 hover:text-gold transition-colors tracking-wider uppercase py-2"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a href="#contacto" class="btn-primary text-xs px-5 py-2.5 w-full text-center mt-4">
+        <span>Reservar Sesión</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const navbar = document.getElementById("navbar");
+  const mobileBtn = document.getElementById("mobile-menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 50) {
+      navbar?.classList.add("bg-dark/95", "backdrop-blur-xl", "shadow-lg", "shadow-black/20");
+    } else {
+      navbar?.classList.remove("bg-dark/95", "backdrop-blur-xl", "shadow-lg", "shadow-black/20");
+    }
+  });
+
+  mobileBtn?.addEventListener("click", () => {
+    mobileMenu?.classList.toggle("hidden");
+  });
+
+  mobileMenu?.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      mobileMenu?.classList.add("hidden");
+    });
+  });
+</script>

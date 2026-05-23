@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import Gallery from '../components/Gallery.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <Navbar />
+  <Hero />
+  <About />
+  <Services />
+  <Gallery />
+
+  <!-- CTA Section -->
+  <section class="py-24 md:py-32 relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="/images/cta-bg.jpg"
+        alt=""
+        class="w-full h-full object-cover opacity-20"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/90 to-dark"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10">
+      <span class="section-subtitle">¿Listo para empezar?</span>
+      <h2 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mt-4 leading-tight">
+        Tu historia merece ser<br />
+        <span class="text-gradient italic">contada con arte</span>
+      </h2>
+      <p class="mt-6 text-gray-400 text-lg max-w-2xl mx-auto">
+        Reserva tu sesión fotográfica hoy y deja que capturemos
+        esos momentos que quieres recordar para siempre.
+      </p>
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contacto" class="btn-primary">
+          <span>Reservar Ahora</span>
+          <svg class="w-4 h-4 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/photoarts.films/" target="_blank" rel="noopener noreferrer" class="btn-outline">
+          Ver Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Testimonials />
+  <Contact />
+  <Footer />
+</Layout>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate-fade-up');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('section > div').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>

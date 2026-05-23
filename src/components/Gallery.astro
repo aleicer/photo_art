@@ -1,0 +1,141 @@
+---
+const categories = ["Todos", "Retratos", "Eventos", "Contenido"];
+
+const photos = [
+  { src: "/images/gallery/photo1.jpg", alt: "Retrato artístico", category: "Retratos", span: "md:col-span-2 md:row-span-2" },
+  { src: "/images/gallery/photo2.jpg", alt: "Cobertura de evento", category: "Eventos", span: "" },
+  { src: "/images/gallery/photo3.jpg", alt: "Sesión de retrato", category: "Retratos", span: "" },
+  { src: "/images/gallery/photo4.jpg", alt: "Fotografía de concierto", category: "Eventos", span: "" },
+  { src: "/images/gallery/photo5.jpg", alt: "Retrato creativo", category: "Retratos", span: "md:col-span-2" },
+  { src: "/images/gallery/photo6.jpg", alt: "Contenido para redes", category: "Contenido", span: "" },
+  { src: "/images/gallery/photo7.jpg", alt: "Fotografía artística", category: "Retratos", span: "" },
+  { src: "/images/gallery/photo8.jpg", alt: "Evento corporativo", category: "Eventos", span: "md:col-span-2" },
+];
+---
+
+<section id="portafolio" class="py-24 md:py-32 relative">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="section-subtitle">Nuestro Trabajo</span>
+      <h2 class="font-heading text-4xl md:text-5xl font-bold mt-4 leading-tight">
+        Portafolio <span class="text-gradient italic">selecto</span>
+      </h2>
+      <p class="mt-6 text-gray-400 text-lg">
+        Una selección de nuestros trabajos más destacados.
+        Cada imagen cuenta una historia única.
+      </p>
+    </div>
+
+    <div class="flex items-center justify-center gap-4 mt-10 flex-wrap">
+      {categories.map((cat, i) => (
+        <button
+          class:list={[
+            "gallery-filter px-5 py-2 text-sm tracking-wider uppercase transition-all duration-300",
+            i === 0 ? "bg-gold text-dark font-semibold" : "text-gray-400 hover:text-gold border border-dark-border hover:border-gold/30"
+          ]}
+          data-filter={cat.toLowerCase()}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-12" id="gallery-grid">
+      {photos.map((photo) => (
+        <div
+          class:list={[
+            "gallery-item group relative overflow-hidden aspect-[4/3] cursor-pointer",
+            photo.span
+          ]}
+          data-category={photo.category.toLowerCase()}
+        >
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500">
+            <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+              <span class="text-gold text-xs tracking-widest uppercase">{photo.category}</span>
+              <h4 class="text-white font-heading text-lg mt-1">{photo.alt}</h4>
+            </div>
+          </div>
+          <div class="absolute top-4 right-4 w-10 h-10 bg-dark/60 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100">
+            <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div id="lightbox" class="fixed inset-0 z-50 bg-dark/95 backdrop-blur-xl hidden items-center justify-center">
+    <button id="lightbox-close" class="absolute top-6 right-6 text-white/60 hover:text-white transition-colors z-10">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="max-w-[90vw] max-h-[85vh] object-contain" />
+  </div>
+</section>
+
+<script>
+  const filters = document.querySelectorAll(".gallery-filter");
+  const items = document.querySelectorAll(".gallery-item");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img") as HTMLImageElement;
+  const lightboxClose = document.getElementById("lightbox-close");
+
+  filters.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filters.forEach(f => {
+        f.classList.remove("bg-gold", "text-dark", "font-semibold");
+        f.classList.add("text-gray-400", "border", "border-dark-border");
+      });
+      btn.classList.add("bg-gold", "text-dark", "font-semibold");
+      btn.classList.remove("text-gray-400", "border", "border-dark-border");
+
+      const filter = (btn as HTMLElement).dataset.filter;
+      items.forEach(item => {
+        const el = item as HTMLElement;
+        if (filter === "todos" || el.dataset.category === filter) {
+          el.style.display = "";
+          el.style.opacity = "0";
+          requestAnimationFrame(() => {
+            el.style.transition = "opacity 0.5s ease";
+            el.style.opacity = "1";
+          });
+        } else {
+          el.style.opacity = "0";
+          setTimeout(() => { el.style.display = "none"; }, 300);
+        }
+      });
+    });
+  });
+
+  items.forEach(item => {
+    item.addEventListener("click", () => {
+      const img = item.querySelector("img") as HTMLImageElement;
+      if (lightboxImg && img) {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+      }
+      lightbox?.classList.remove("hidden");
+      lightbox?.classList.add("flex");
+    });
+  });
+
+  lightboxClose?.addEventListener("click", () => {
+    lightbox?.classList.add("hidden");
+    lightbox?.classList.remove("flex");
+  });
+
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) {
+      lightbox.classList.add("hidden");
+      lightbox.classList.remove("flex");
+    }
+  });
+</script>
